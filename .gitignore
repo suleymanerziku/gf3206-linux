@@ -1,0 +1,5 @@
+build/
+*.print
+*.pgm
+dataset/
+captures/

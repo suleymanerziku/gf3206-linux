@@ -1,0 +1,2 @@
+# Goodix GF3206 fingerprint sensor (ACPI GXFP3200): expose it via spidev for libfprint
+ACTION=="add|change", SUBSYSTEM=="spi", ENV{MODALIAS}=="acpi:GXFP3200:*", RUN{builtin}+="kmod load spi:spidev", RUN+="/bin/sh -c 'echo spidev > %S%p/driver_override && echo %k > %S%p/subsystem/drivers/spidev/bind'"
