@@ -1,0 +1,21 @@
+pkgbase = libfprint-tod-goodix-gf3206-git
+	pkgdesc = Unofficial libfprint TOD driver for the Goodix GF3206 SPI fingerprint sensor (ACPI GXFP3200, ASUS ZenBook UX370UAR)
+	pkgver = r1.03f6401
+	pkgrel = 1
+	url = https://github.com/suleymanerziku/gf3206-linux
+	arch = x86_64
+	license = LGPL-2.1-or-later
+	makedepends = git
+	makedepends = pkgconf
+	depends = libfprint-tod
+	depends = glib2
+	depends = opencv
+	depends = gcc-libs
+	depends = glibc
+	optdepends = fprintd: enrollment and login integration
+	provides = libfprint-tod-goodix-gf3206
+	conflicts = libfprint-tod-goodix-gf3206
+	source = libfprint-tod-goodix-gf3206-git::git+https://github.com/suleymanerziku/gf3206-linux.git
+	sha256sums = SKIP
+
+pkgname = libfprint-tod-goodix-gf3206-git

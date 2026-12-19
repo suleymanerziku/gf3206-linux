@@ -1,0 +1,37 @@
+# Maintainer: Suleyman Nurhussen <suleymanerziku@gmail.com>
+pkgname=libfprint-tod-goodix-gf3206-git
+pkgver=r1.03f6401
+pkgrel=1
+pkgdesc="Unofficial libfprint TOD driver for the Goodix GF3206 SPI fingerprint sensor (ACPI GXFP3200, ASUS ZenBook UX370UAR)"
+arch=('x86_64')
+url="https://github.com/suleymanerziku/gf3206-linux"
+license=('LGPL-2.1-or-later')
+depends=('libfprint-tod' 'glib2' 'opencv' 'gcc-libs' 'glibc')
+makedepends=('git' 'pkgconf')
+optdepends=('fprintd: enrollment and login integration')
+provides=('libfprint-tod-goodix-gf3206')
+conflicts=('libfprint-tod-goodix-gf3206')
+source=("$pkgname::git+$url.git")
+sha256sums=('SKIP')
+
+pkgver() {
+  cd "$pkgname"
+  printf "r%s.%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
+}
+
+build() {
+  cd "$pkgname"
+  make CFLAGS="$CFLAGS" CXXFLAGS="$CXXFLAGS" driver
+}
+
+package() {
+  cd "$pkgname"
+  install -Dm644 build/libfprint-tod-goodix-gf3206.so \
+    "$pkgdir/usr/lib/libfprint-2/tod-1/libfprint-tod-goodix-gf3206.so"
+  install -Dm644 data/60-goodix-gf3206.rules \
+    "$pkgdir/usr/lib/udev/rules.d/60-goodix-gf3206.rules"
+  install -Dm644 data/goodix-gf3206-spidev.conf \
+    "$pkgdir/usr/lib/modprobe.d/goodix-gf3206-spidev.conf"
+  install -Dm644 README.md PROTOCOL.md -t "$pkgdir/usr/share/doc/$pkgname/"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}
